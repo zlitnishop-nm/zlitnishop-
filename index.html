@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2418">
+  <title>ZLITNI SHOP | شحن فري فاير</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#07170f;color:#f4fff7}
+    header{padding:30px 18px;text-align:center;background:linear-gradient(135deg,#0b2418,#176b3c)}
+    header h1{margin:0;color:#8dffb2;font-size:32px;letter-spacing:1px}
+    header p{margin:10px 0 0;color:#e2ffeb}
+    main{max-width:650px;margin:24px auto;padding:0 15px}
+    .card{background:#102b1d;border:1px solid #286344;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #0005}
+    h2{color:#8dffb2;margin-top:0}
+    .price{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #28513a}
+    .price:last-child{border:0}
+    label{display:block;margin:14px 0 7px;color:#d9ffe5}
+    input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #397653;background:#07170f;color:white;font-size:16px}
+    button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#42d477;color:#062012;font-size:17px;font-weight:bold}
+    .note{font-size:13px;line-height:1.8;color:#c2ddcb}
+    footer{text-align:center;padding:24px;color:#9fbea9;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ZLITNI SHOP</h1>
+    <p>متجر شحن جواهر فري فاير 💎</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>باقة الجواهر</h2>
+      <div class="price"><strong>💎 100 جوهرة</strong><strong>13 د.ل</strong></div>
+      <div class="price"><strong>💎 210 جوهرة</strong><strong>23 د.ل</strong></div>
+      <div class="price"><strong>💎 310 جوهرة</strong><strong>33 د.ل</strong></div>
+      <div class="price"><strong>💎 520 جوهرة</strong><strong>54 د.ل</strong></div>
+      <div class="price"><strong>💎 1160 جوهرة</strong><strong>120 د.ل</strong></div>
+      <p class="note">الأسعار نفسها عند الدفع بليبيانا أو المدار.</p>
+    </section>
+    <section class="card">
+      <h2>إرسال طلب شحن</h2>
+      <form id="orderForm">
+        <label for="player">معرّف اللاعب (Player ID)</label>
+        <input id="player" required inputmode="numeric" placeholder="اكتب ID اللاعب">
+        <label for="network">طريقة الدفع</label>
+        <select id="network" required>
+          <option value="">اختر الشبكة</option>
+          <option>ليبيانا</option>
+          <option>المدار</option>
+        </select>
+        <label for="sender">رقم الهاتف الذي تم التحويل منه</label>
+        <input id="sender" inputmode="tel" placeholder="اختياري">
+        <button type="submit">تجهيز الطلب</button>
+      </form>
+      <p id="result" class="note" aria-live="polite"></p>
+      <p class="note">هذا نموذج تجريبي فقط: لا يرسل الطلب تلقائياً ولا يستقبل الدفع. أضف رقمَي الدفع وطريقة تواصل موثوقة قبل نشر المتجر.</p>
+    </section>
+    <section class="card">
+      <h2>الدفع</h2>
+      <p>رقم ليبيانا: <strong>يُضاف لاحقاً</strong></p>
+      <p>رقم المدار: <strong>يُضاف لاحقاً</strong></p>
+      <p class="note">اختر الباقة المطلوبة ثم طريقة الدفع؛ الأسعار موحدة للشبكتين.</p>
+      <p class="note">لا ترسل كلمة مرور أو رمز تحقق أو بيانات حسابك لأي شخص.</p>
+    </section>
+  </main>
+  <footer>© ZLITNI SHOP</footer>
+  <script>
+    document.getElementById('orderForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const player = document.getElementById('player').value.trim();
+      const network = document.getElementById('network').value;
+      document.getElementById('result').textContent =
+        'تم تجهيز تفاصيل الطلب على هذه الصفحة فقط. ID اللاعب: ' + player +
+        ' — طريقة الدفع: ' + network +
+        '. تواصل مع صاحب المتجر لإكمال الطلب بعد إضافة وسيلة التواصل.';
+    });
+  </script>
+</body>
+</html>
